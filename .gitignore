@@ -66,3 +66,5 @@ temp/
 .agents/
 .claude/
 .windsurf/
+__pycache__/
+

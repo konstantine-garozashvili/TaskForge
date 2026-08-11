@@ -1,0 +1,979 @@
+/* ==========================================================
+   PAGE
+========================================================== */
+
+.tickets-page{
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+
+    width:100%;
+    min-height:100%;
+
+    padding:35px;
+    background:#f5f7fb;
+}
+
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.tickets-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.tickets-header h1{
+    margin:0;
+    font-size:34px;
+    font-weight:700;
+    color:#172b4d;
+}
+
+.tickets-header p{
+    margin-top:8px;
+    color:#6b7280;
+    font-size:15px;
+}
+
+
+/* ==========================================================
+   BOUTON PRINCIPAL
+========================================================== */
+
+.btn-primary{
+
+    border:none;
+
+    padding:14px 22px;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.btn-primary:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 20px rgba(37,99,235,.25);
+
+}
+
+
+/* ==========================================================
+   FILTRES
+========================================================== */
+
+.tickets-filters{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:14px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.06);
+
+}
+
+
+/* ==========================================================
+   INPUT
+========================================================== */
+
+.tickets-filters input{
+
+    flex:1;
+
+    min-width:250px;
+
+    padding:13px 16px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:.25s;
+
+}
+
+.tickets-filters input:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+
+/* ==========================================================
+   SELECT
+========================================================== */
+
+.tickets-filters select{
+
+    min-width:180px;
+
+    padding:13px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:10px;
+
+    background:white;
+
+    font-size:14px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.tickets-filters select:hover{
+
+    border-color:#2563eb;
+
+}
+
+.tickets-filters select:focus{
+
+    outline:none;
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+
+/* ==========================================================
+   ETAT CHARGEMENT
+========================================================== */
+
+.loading{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:300px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#2563eb;
+
+}
+
+
+/* ==========================================================
+   ETAT VIDE
+========================================================== */
+
+.empty-state{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:white;
+
+    min-height:300px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.06);
+
+}
+
+.empty-state h3{
+
+    margin-bottom:10px;
+
+    color:#1f2937;
+
+}
+
+.empty-state p{
+
+    color:#6b7280;
+
+}
+
+/* ==========================================================
+   TABLEAU
+========================================================== */
+
+.table-container{
+
+    background:white;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+
+}
+
+.tickets-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.tickets-table thead{
+
+    background:#f8fafc;
+
+}
+
+.tickets-table th{
+
+    padding:18px 20px;
+
+    text-align:left;
+
+    font-size:14px;
+
+    color:#475569;
+
+    font-weight:700;
+
+    border-bottom:1px solid #e5e7eb;
+
+    white-space:nowrap;
+
+}
+
+.tickets-table td{
+
+    padding:18px 20px;
+
+    border-bottom:1px solid #eef2f7;
+
+    color:#374151;
+
+    font-size:14px;
+
+    vertical-align:middle;
+
+}
+
+.tickets-table tbody tr{
+
+    transition:.25s;
+
+}
+
+.tickets-table tbody tr:hover{
+
+    background:#f9fbff;
+
+}
+
+
+/* ==========================================================
+   TITRE
+========================================================== */
+
+.ticket-title{
+
+    font-weight:600;
+
+    color:#1e293b;
+
+    margin-bottom:4px;
+
+}
+
+.ticket-description{
+
+    font-size:13px;
+
+    color:#6b7280;
+
+}
+
+
+/* ==========================================================
+   BADGES
+========================================================== */
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:6px 14px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    text-transform:capitalize;
+
+}
+
+
+/* ==========================================================
+   BADGES STATUS
+========================================================== */
+
+.status-open{
+
+    background:#dbeafe;
+
+    color:#2563eb;
+
+}
+
+.status-progress{
+
+    background:#fef3c7;
+
+    color:#d97706;
+
+}
+
+.status-resolved{
+
+    background:#dcfce7;
+
+    color:#16a34a;
+
+}
+
+.status-closed{
+
+    background:#f3f4f6;
+
+    color:#6b7280;
+
+}
+
+
+/* ==========================================================
+   BADGES PRIORITE
+========================================================== */
+
+.priority-low{
+
+    background:#e0f2fe;
+
+    color:#0284c7;
+
+}
+
+.priority-medium{
+
+    background:#fef9c3;
+
+    color:#ca8a04;
+
+}
+
+.priority-high{
+
+    background:#fee2e2;
+
+    color:#dc2626;
+
+}
+
+.priority-critical{
+
+    background:#7f1d1d;
+
+    color:white;
+
+}
+
+
+/* ==========================================================
+   ACTIONS
+========================================================== */
+
+.actions{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+}
+
+
+/* ==========================================================
+   BOUTONS
+========================================================== */
+
+.actions button{
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:8px 14px;
+
+    cursor:pointer;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+
+/* Voir */
+
+.btn-view{
+
+    background:#eff6ff;
+
+    color:#2563eb;
+
+}
+
+.btn-view:hover{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+/* Modifier */
+
+.btn-edit{
+
+    background:#ecfdf5;
+
+    color:#059669;
+
+}
+
+.btn-edit:hover{
+
+    background:#059669;
+
+    color:white;
+
+}
+
+
+/* Supprimer */
+
+.btn-delete{
+
+    background:#fef2f2;
+
+    color:#dc2626;
+
+}
+
+.btn-delete:hover{
+
+    background:#dc2626;
+
+    color:white;
+
+}
+
+
+/* ==========================================================
+   HOVER
+========================================================== */
+
+.actions button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width:1200px){
+
+    .tickets-page{
+
+        padding:25px;
+
+    }
+
+    .tickets-header{
+
+        flex-direction:column;
+        align-items:flex-start;
+
+    }
+
+    .tickets-filters{
+
+        flex-direction:column;
+        align-items:stretch;
+
+    }
+
+    .tickets-filters input,
+    .tickets-filters select{
+
+        width:100%;
+
+    }
+
+}
+
+@media (max-width:900px){
+
+    .table-container{
+
+        overflow-x:auto;
+
+    }
+
+    .tickets-table{
+
+        min-width:950px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .tickets-page{
+
+        padding:18px;
+
+    }
+
+    .tickets-header h1{
+
+        font-size:28px;
+
+    }
+
+    .btn-primary{
+
+        width:100%;
+
+    }
+
+}
+
+
+/* ==========================================================
+   PAGINATION
+========================================================== */
+
+.pagination{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:20px;
+
+    background:white;
+
+    border-top:1px solid #eef2f7;
+
+}
+
+.pagination button{
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#f3f4f6;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    font-weight:600;
+
+}
+
+.pagination button:hover{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.pagination button.active{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+/* ==========================================================
+   ICÔNES BOUTONS
+========================================================== */
+
+.actions button{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:6px;
+
+}
+
+.actions svg{
+
+    width:16px;
+
+    height:16px;
+
+}
+
+
+/* ==========================================================
+   APPARITION
+========================================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+.tickets-page{
+
+    animation:fadeIn .45s ease;
+
+}
+
+.table-container{
+
+    animation:fadeIn .55s ease;
+
+}
+
+
+/* ==========================================================
+   SCROLL HORIZONTAL
+========================================================== */
+
+.table-container{
+
+    overflow-x:auto;
+
+}
+
+.table-container::-webkit-scrollbar{
+
+    height:8px;
+
+}
+
+.table-container::-webkit-scrollbar-thumb{
+
+    background:#cbd5e1;
+
+    border-radius:20px;
+
+}
+
+.table-container::-webkit-scrollbar-track{
+
+    background:#f8fafc;
+
+}
+
+
+/* ==========================================================
+   OMBRES
+========================================================== */
+
+.table-container:hover{
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+.tickets-filters:hover{
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+
+/* ==========================================================
+   MODAL
+========================================================== */
+
+.modal-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+    animation:fadeIn .25s ease;
+
+}
+
+.modal{
+
+    width:650px;
+
+    max-width:95%;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+}
+
+.modal h2{
+
+    margin-top:0;
+
+    margin-bottom:25px;
+
+    color:#172b4d;
+
+}
+
+.modal form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.modal label{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#374151;
+
+}
+
+.modal input,
+.modal textarea,
+.modal select{
+
+    width:100%;
+
+    margin-top:8px;
+
+    padding:12px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    transition:.25s;
+
+}
+
+.modal textarea{
+
+    resize:vertical;
+
+    min-height:120px;
+
+}
+
+.modal input:focus,
+.modal textarea:focus,
+.modal select:focus{
+
+    outline:none;
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+.modal-footer{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:12px;
+
+    margin-top:25px;
+
+}
+
+.btn-cancel{
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#e5e7eb;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.btn-cancel:hover{
+
+    background:#cbd5e1;
+
+}
+
+.btn-save{
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.btn-save:hover{
+
+    background:#1d4ed8;
+
+}
+
+
+/* ==========================================================
+   PETITES ANIMATIONS
+========================================================== */
+
+.badge{
+
+    transition:.25s;
+
+}
+
+.badge:hover{
+
+    transform:scale(1.05);
+
+}
+
+.actions button{
+
+    transition:.25s;
+
+}
+
+.tickets-table tbody tr{
+
+    transition:.25s;
+
+}

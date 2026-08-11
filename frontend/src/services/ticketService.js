@@ -1,9 +1,10 @@
 import { toast } from "react-toastify";
-import { API_BASE } from "./api";
+// import { API_BASE } from "./api";
+import { API_BASE, getToken } from "./api";
 
 const API_URL = `${API_BASE}/tickets`;
 
-const getToken = () => localStorage.getItem("token");
+// const getToken = () => localStorage.getItem("token");
 
 const getHeaders = () => ({
   "Content-Type": "application/json",
