@@ -490,34 +490,6 @@ paths:
         "200":
           description: Ticket assigné
 
-  /api/stats:
-    get:
-      tags: [Dashboard]
-      summary: Statistiques du dashboard
-      description: |
-        Répartition des tickets par statut et priorité, temps moyen de
-        résolution, et volume de tickets créés/résolus agrégé par période.
-        Accessible à tout utilisateur authentifié (pas de restriction de rôle).
-      security:
-        - bearerAuth: []
-      parameters:
-        - name: period
-          in: query
-          required: false
-          description: Granularité de l'agrégation temporelle (défaut `day`)
-          schema:
-            type: string
-            enum: [day, week, month]
-            default: day
-      responses:
-        '200':
-          description: Statistiques agrégées
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/Stats' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-
-
 components:
   securitySchemes:
     bearerAuth:

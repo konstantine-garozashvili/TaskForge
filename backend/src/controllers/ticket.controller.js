@@ -54,6 +54,7 @@ export const changeStatus = async (req, res) => {
       req.params.id,
       req.body.status
     );
+
     res.status(200).json(updatedTicket);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -66,6 +67,7 @@ export const assignTicket = async (req, res) => {
       req.params.id,
       req.body.assigneeId
     );
+
     res.status(200).json(updatedTicket);
   } catch (error) {
     res.status(500).json({ message: error.message });

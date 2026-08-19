@@ -14,7 +14,8 @@ router.use('/api/auth', authRoutes);
 router.use('/api/roles', rolesRoutes);
 router.use('/api/users', usersRoutes);
 router.use('/api/tickets', ticketRoutes);
-
 router.use('/api/stats', statsRoutes);
+
+export { router as routes };
 
 export default router;
